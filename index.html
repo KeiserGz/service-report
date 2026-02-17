@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Report</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <h1>Service Report Form</h1>
+            
+            <form id="serviceReportForm">
+                <div class="form-group">
+                    <label for="userName">Customer / Company:</label>
+                    <input type="text" id="userName" name="userName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reportDate">Date:</label>
+                        <input type="date" id="reportDate" name="reportDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportTime">Time:</label>
+                        <input type="time" id="reportTime" name="reportTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceDescription">Description:</label>
+                    <textarea id="serviceDescription" name="serviceDescription" rows="4" placeholder="Enter service details..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDetails">Item Details:</label>
+                    <textarea id="itemDetails" name="itemDetails" rows="4" placeholder="Enter item information (model, serial number, condition, etc.)..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerSignature">Customer Signature / Company Stamp:</label>
+                    <input type="text" id="customerSignature" name="customerSignature" placeholder="Enter customer name/signature" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Report Preview Section -->
+        <div class="report-section" id="reportSection" style="display: none;">
+            <div class="report-container">
+                <div class="report-header">
+                    <h1>SERVICE REPORT</h1>
+                    <hr>
+                </div>
+
+                <div class="report-content">
+                    <div class="report-row">
+                        <div class="report-item">
+                            <span class="label">User:</span>
+                            <span class="value" id="displayUser">-</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="label">Date:</span>
+                            <span class="value" id="displayDate">-</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="label">Time:</span>
+                            <span class="value" id="displayTime">-</span>
+                        </div>
+                    </div>
+
+                    <div class="report-section-title">Service Description</div>
+                    <div class="report-text" id="displayDescription">-</div>
+
+                    <div class="report-section-title">Item Details</div>
+                    <div class="report-text" id="displayItemDetails">-</div>
+
+                    <div class="report-signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-label">Customer Signature: <span id="displaySignature">-</span></div>
+                    </div>
+                </div>
+
+                <div class="report-footer">
+                    <p>Report Generated On: <span id="generatedTime"></span></p>
+                </div>
+            </div>
+
+            <div class="report-actions">
+                <button class="btn btn-primary" onclick="printReport()">Print Report</button>
+                <button class="btn btn-secondary" onclick="downloadReport()">Download PDF</button>
+                <button class="btn btn-tertiary" onclick="newReport()">Create New Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
