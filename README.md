@@ -2,6 +2,23 @@
 
 A simple, responsive web application for creating professional service reports with fields for user information, date/time, service description, item details, and customer signature.
 
+## 🌟 Available Versions
+
+### 1. **Web Application** (Current)
+Access online: https://KeiserGz.github.io/service-report/
+
+### 2. **Progressive Web App (PWA)** - NEW!
+- Install on mobile/tablet/desktop
+- Works offline automatically
+- App-like experience
+- See [APP_VERSIONS.md](APP_VERSIONS.md) for details
+
+### 3. **Electron Desktop App** - NEW!
+- Native Windows/Mac/Linux application
+- Full offline support
+- Professional desktop experience
+- See [APP_VERSIONS.md](APP_VERSIONS.md) for setup
+
 ## Features
 
 - **Professional Form Interface** - Easy-to-use form to collect all necessary service report information
