@@ -95,6 +95,49 @@ function downloadReport() {
     }, 250);
 }
 
+function exportToExcel() {
+    // Get all report data
+    const userName = document.getElementById('displayUser').textContent;
+    const reportDate = document.getElementById('displayDate').textContent;
+    const reportTime = document.getElementById('displayTime').textContent;
+    const serviceDescription = document.getElementById('displayDescription').textContent;
+    const itemDetails = document.getElementById('displayItemDetails').textContent;
+    const customerSignature = document.getElementById('displaySignature').textContent;
+    const generatedTime = document.getElementById('generatedTime').textContent;
+
+    // Create CSV content
+    const csvContent = `Service Report Export
+========================================
+Report Generated: ${generatedTime}
+
+Customer/Company: ${userName}
+Date: ${reportDate}
+Time: ${reportTime}
+
+SERVICE DESCRIPTION:
+${serviceDescription}
+
+ITEM DETAILS:
+${itemDetails}
+
+Customer Signature: ${customerSignature}
+`;
+
+    // Create a Blob from the CSV content
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    
+    // Create a temporary link and trigger download
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `Service_Report_${new Date().getTime()}.csv`);
+    link.style.visibility = 'hidden';
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
 function newReport() {
     // Hide report section
     document.getElementById('reportSection').style.display = 'none';

@@ -119,6 +119,16 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-excel {
+    background: #207245;
+    color: white;
+}
+
+.btn-excel:hover {
+    background: #1a5a38;
+    transform: translateY(-2px);
+}
+
 /* Report Section */
 .report-section {
     background: white;
