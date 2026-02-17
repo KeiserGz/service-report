@@ -20,6 +20,17 @@
 
                 <div class="form-row">
                     <div class="form-group">
+                        <label for="clientPhone">Phone Number:</label>
+                        <input type="tel" id="clientPhone" name="clientPhone" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Service Type:</label>
+                        <input type="text" id="serviceType" name="serviceType" placeholder="e.g., Maintenance, Repair, Installation" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
                         <label for="reportDate">Date:</label>
                         <input type="date" id="reportDate" name="reportDate" required>
                     </div>
@@ -62,9 +73,20 @@
                 <div class="report-content">
                     <div class="report-row">
                         <div class="report-item">
-                            <span class="label">User:</span>
+                            <span class="label">Customer/Company:</span>
                             <span class="value" id="displayUser">-</span>
                         </div>
+                        <div class="report-item">
+                            <span class="label">Phone:</span>
+                            <span class="value" id="displayPhone">-</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="label">Service Type:</span>
+                            <span class="value" id="displayServiceType">-</span>
+                        </div>
+                    </div>
+
+                    <div class="report-row">
                         <div class="report-item">
                             <span class="label">Date:</span>
                             <span class="value" id="displayDate">-</span>

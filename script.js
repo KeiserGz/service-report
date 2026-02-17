@@ -1,6 +1,8 @@
 function generateReport() {
     // Get form values
     const userName = document.getElementById('userName').value;
+    const clientPhone = document.getElementById('clientPhone').value;
+    const serviceType = document.getElementById('serviceType').value;
     const reportDate = document.getElementById('reportDate').value;
     const reportTime = document.getElementById('reportTime').value;
     const serviceDescription = document.getElementById('serviceDescription').value;
@@ -8,7 +10,7 @@ function generateReport() {
     const customerSignature = document.getElementById('customerSignature').value;
 
     // Validate form
-    if (!userName || !reportDate || !reportTime || !serviceDescription || !itemDetails || !customerSignature) {
+    if (!userName || !clientPhone || !serviceType || !reportDate || !reportTime || !serviceDescription || !itemDetails || !customerSignature) {
         alert('Please fill in all fields');
         return;
     }
@@ -23,6 +25,8 @@ function generateReport() {
 
     // Populate report
     document.getElementById('displayUser').textContent = userName;
+    document.getElementById('displayPhone').textContent = clientPhone;
+    document.getElementById('displayServiceType').textContent = serviceType;
     document.getElementById('displayDate').textContent = formattedDate;
     document.getElementById('displayTime').textContent = reportTime;
     document.getElementById('displayDescription').textContent = serviceDescription;
@@ -98,6 +102,8 @@ function downloadReport() {
 function exportToExcel() {
     // Get all report data
     const userName = document.getElementById('displayUser').textContent;
+    const clientPhone = document.getElementById('displayPhone').textContent;
+    const serviceType = document.getElementById('displayServiceType').textContent;
     const reportDate = document.getElementById('displayDate').textContent;
     const reportTime = document.getElementById('displayTime').textContent;
     const serviceDescription = document.getElementById('displayDescription').textContent;
@@ -111,6 +117,8 @@ function exportToExcel() {
 Report Generated: ${generatedTime}
 
 Customer/Company: ${userName}
+Phone Number: ${clientPhone}
+Service Type: ${serviceType}
 Date: ${reportDate}
 Time: ${reportTime}
 
